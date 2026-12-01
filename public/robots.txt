@@ -47,5 +47,3 @@ User-agent: Meta-ExternalAgent
 Allow: /
 
 Sitemap: https://bluebasetechnologies.com/sitemap.xml
-LLMs-Txt: https://bluebasetechnologies.com/llms.txt
-Content-Signal: search=yes, ai-train=no
