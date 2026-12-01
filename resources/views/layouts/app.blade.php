@@ -162,20 +162,6 @@
           { "@type": "Country", "name": "Canada" },
           { "@type": "Country", "name": "Australia" }
         ],
-        "availableLanguage": [
-          {
-            "@type": "Language",
-            "name": "English",
-            "alternateName": "en"
-          },
-          {
-            "@type": "Language",
-            "name": "Hindi",
-            "alternateName": "hi"
-          }
-        ],
-        "currenciesAccepted": "USD, EUR, GBP, AED, CAD, AUD, INR",
-        "paymentAccepted": "Bank Wire, Stripe, Credit Card, Razorpay, Wise",
         "hasOfferCatalog": {
           "@type": "OfferCatalog",
           "name": "Software Development & Digital Services",
