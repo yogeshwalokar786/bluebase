@@ -72,7 +72,7 @@ class LeadController extends Controller
     {
         $inquiry = ContactInquiry::findOrFail($id);
         $inquiry->delete();
-        return redirect()->route('admin.inquiries')->with('success', "Inquiry #{$id} deleted successfully.");
+        return redirect()->route('admin.leads.inquiries')->with('success', "Inquiry #{$id} deleted successfully.");
     }
 
     public function exportInquiries()
