@@ -743,6 +743,12 @@
 </style>
 
 <script>
+window.addEventListener('pageshow', function(event) {
+  if (event.persisted) {
+    window.location.reload();
+  }
+});
+
 document.addEventListener('DOMContentLoaded', function() {
   const pageStartTime = performance.now();
   const widget = document.getElementById('turnstileWidget');
@@ -770,11 +776,16 @@ document.addEventListener('DOMContentLoaded', function() {
     const simulatedDelay = Math.max(550, Math.floor(Math.random() * 300) + 600);
 
     setTimeout(function() {
+      const csrfMeta = document.querySelector('meta[name="csrf-token"]');
+      const csrfInput = form ? form.querySelector('input[name="_token"]') : null;
+      const csrfToken = (csrfInput && csrfInput.value) || (csrfMeta && csrfMeta.getAttribute('content')) || '{{ csrf_token() }}';
+
       fetch('{{ route('contact.security.verify') }}', {
         method: 'POST',
+        credentials: 'same-origin',
         headers: {
           'Content-Type': 'application/json',
-          'X-CSRF-TOKEN': '{{ csrf_token() }}',
+          'X-CSRF-TOKEN': csrfToken,
           'Accept': 'application/json'
         },
         body: JSON.stringify({
