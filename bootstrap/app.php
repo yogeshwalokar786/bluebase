@@ -5,6 +5,7 @@ use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
 use Illuminate\Http\Request;
 use Illuminate\Session\TokenMismatchException;
+use Symfony\Component\HttpKernel\Exception\HttpExceptionInterface;
 
 return Application::configure(basePath: dirname(__DIR__))
     ->withRouting(
@@ -26,7 +27,7 @@ return Application::configure(basePath: dirname(__DIR__))
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
-        $exceptions->render(function (TokenMismatchException $e, Request $request) {
+        $handle419 = function (Request $request) {
             if ($request->expectsJson()) {
                 return response()->json([
                     'success' => false,
@@ -44,5 +45,15 @@ return Application::configure(basePath: dirname(__DIR__))
                 ->withErrors([
                     'message' => 'Your session expired while the page was open. Please click "Verify you are human" and submit again.',
                 ]);
+        };
+
+        $exceptions->render(function (TokenMismatchException $e, Request $request) use ($handle419) {
+            return $handle419($request);
+        });
+
+        $exceptions->render(function (HttpExceptionInterface $e, Request $request) use ($handle419) {
+            if ($e->getStatusCode() === 419) {
+                return $handle419($request);
+            }
         });
     })->create();
