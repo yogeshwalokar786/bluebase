@@ -17,8 +17,8 @@ class SecurityShieldService
         // Protocol-less www. links
         '/\bwww\.[a-z0-9\-]+(\.[a-z0-9\-]+)+[^\s<>"\'\)]*/i',
         
-        // Common top-level domains with or without paths
-        '/\b[a-z0-9\-\._]{2,63}\.(?:com|org|net|in|co|io|xyz|top|ru|cn|biz|info|site|online|club|live|shop|app|dev|pro|vip|link|work|click|tk|ml|ga|cf|gq|me|cc|to|us|uk|de|nl|fr|pl|br|asia)(?:\/[^\s<>"\'\)]*)?/i',
+        // Common top-level domains with or without paths (ignore email domains preceded by @)
+        '/(?<![@\w])\b[a-z0-9\-_]{2,63}\.(?:com|org|net|in|co|io|xyz|top|ru|cn|biz|info|site|online|club|live|shop|app|dev|pro|vip|link|work|click|tk|ml|ga|cf|gq|me|cc|to|us|uk|de|nl|fr|pl|br|asia)(?:\/[^\s<>"\'\)]*)?/i',
         
         // Obfuscated dots like example[.]com or example(dot)com
         '/[a-z0-9\-_]+\s*(?:\[\.\]|\(dot\)|\bdot\b)\s*(?:com|org|net|xyz|ru|cn|in|co|io)/i',
@@ -122,8 +122,8 @@ class SecurityShieldService
                     return 'Security Alert: Invalid characters or suspicious payload detected in the submission.';
                 }
 
-                // Check for prohibited URLs and web links
-                if (self::containsForbiddenUrl($value)) {
+                // Check for prohibited URLs and web links (skip email address fields)
+                if ($field !== 'email' && self::containsForbiddenUrl($value)) {
                     Log::info('Spam URL submission blocked', [
                         'field' => $field,
                         'ip' => $request->ip(),
