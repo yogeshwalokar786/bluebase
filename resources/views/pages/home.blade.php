@@ -549,23 +549,6 @@
         <div class="hero-badge-item">Milestone Pricing</div>
       </div>
     </div>
-
-    @if($videoEnabled)
-      <!-- Digital Workspace Feed Pill in bottom right of hero (desktop only) -->
-      <div class="hero-video-badge hide-on-mobile" id="heroVideoBadgeWrap">
-        <button type="button" class="hero-video-toggle" id="heroVideoToggleBtn" aria-label="Pause/Resume background video" title="Engineering Workspace Video">
-          <span class="video-live-dot"></span>
-          <span class="video-label" id="heroVideoStateLabel">Engineering Studio Live</span>
-          <svg class="video-icon video-icon-pause" id="heroVideoIconPause" viewBox="0 0 24 24" fill="currentColor">
-            <rect x="6" y="4" width="4" height="16" rx="1"/>
-            <rect x="14" y="4" width="4" height="16" rx="1"/>
-          </svg>
-          <svg class="video-icon video-icon-play" id="heroVideoIconPlay" viewBox="0 0 24 24" fill="currentColor" style="display:none;">
-            <polygon points="5 3 19 12 5 21 5 3"/>
-          </svg>
-        </button>
-      </div>
-    @endif
   </section>
 
   <!-- 2. BRAND LOGO MARQUEE -->
