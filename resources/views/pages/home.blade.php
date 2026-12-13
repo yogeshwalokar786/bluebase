@@ -585,6 +585,7 @@
         
         <!-- Card 1: Web App Development -->
         <article class="usecase-card stagger-1" data-viewport="true">
+          <img src="{{ asset('images/illustrations/watermark.png') }}" alt="" class="usecase-watermark" aria-hidden="true">
           <div class="usecase-card-header">
             <div class="usecase-card-icon">
               <img src="{{ asset('images/icons/tool.svg') }}" alt="Code Icon" width="22" height="22">
@@ -607,6 +608,7 @@
 
         <!-- Card 2: Mobile App Development -->
         <article class="usecase-card stagger-2" data-viewport="true">
+          <img src="{{ asset('images/illustrations/watermark.png') }}" alt="" class="usecase-watermark" aria-hidden="true">
           <div class="usecase-card-header">
             <div class="usecase-card-icon">
               <img src="{{ asset('images/icons/code-bar.svg') }}" alt="Mobile Icon" width="22" height="22">
@@ -629,6 +631,7 @@
 
         <!-- Card 3: SaaS MVP Engineering -->
         <article class="usecase-card stagger-3" data-viewport="true">
+          <img src="{{ asset('images/illustrations/watermark.png') }}" alt="" class="usecase-watermark" aria-hidden="true">
           <div class="usecase-card-header">
             <div class="usecase-card-icon">
               <img src="{{ asset('images/icons/ai-agent.svg') }}" alt="SaaS MVP Icon" width="22" height="22">
@@ -651,6 +654,7 @@
 
         <!-- Card 4: E-Commerce & Online Stores -->
         <article class="usecase-card stagger-4" data-viewport="true">
+          <img src="{{ asset('images/illustrations/watermark.png') }}" alt="" class="usecase-watermark" aria-hidden="true">
           <div class="usecase-card-header">
             <div class="usecase-card-icon">
               <img src="{{ asset('images/icons/diagram.svg') }}" alt="E-Commerce Icon" width="22" height="22">
