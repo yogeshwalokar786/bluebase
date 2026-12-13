@@ -90,6 +90,13 @@ class ClientLogoSeeder extends Seeder
                 'display_order' => 11,
                 'is_active' => true,
             ],
+            [
+                'name' => 'ACE Infra Private Limited',
+                'logo_path' => 'images/clients/ace-infra-logo.webp',
+                'website_url' => null,
+                'display_order' => 12,
+                'is_active' => true,
+            ],
         ];
 
         foreach ($logos as $logo) {
