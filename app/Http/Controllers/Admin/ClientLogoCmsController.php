@@ -75,6 +75,8 @@ class ClientLogoCmsController extends Controller
             'is_active' => $request->boolean('is_active', true),
         ]);
 
+        cache()->forget('active_client_logos');
+
         return redirect()->route('admin.cms.clients.index')->with('success', "Client logo '{$validated['name']}' added successfully.");
     }
 
@@ -130,6 +132,8 @@ class ClientLogoCmsController extends Controller
             'is_active' => $request->boolean('is_active', true),
         ]);
 
+        cache()->forget('active_client_logos');
+
         return redirect()->route('admin.cms.clients.index')->with('success', "Client logo '{$client->name}' updated successfully.");
     }
 
@@ -142,6 +146,8 @@ class ClientLogoCmsController extends Controller
         $name = $client->name;
         $client->delete();
 
+        cache()->forget('active_client_logos');
+
         return redirect()->route('admin.cms.clients.index')->with('success', "Client logo '{$name}' removed successfully.");
     }
 
@@ -153,6 +159,8 @@ class ClientLogoCmsController extends Controller
         $client = ClientLogo::findOrFail($id);
         $client->is_active = !$client->is_active;
         $client->save();
+
+        cache()->forget('active_client_logos');
 
         if (request()->wantsJson()) {
             return response()->json([
@@ -176,6 +184,8 @@ class ClientLogoCmsController extends Controller
                 ClientLogo::where('id', $id)->update(['display_order' => $index + 1]);
             }
         }
+
+        cache()->forget('active_client_logos');
 
         return response()->json(['success' => true, 'message' => 'Client logos reordered successfully.']);
     }
