@@ -83,6 +83,13 @@ class ClientLogoSeeder extends Seeder
                 'display_order' => 10,
                 'is_active' => true,
             ],
+            [
+                'name' => 'Himalaya Infraprojects',
+                'logo_path' => 'images/clients/himalaya-logo.webp',
+                'website_url' => null,
+                'display_order' => 11,
+                'is_active' => true,
+            ],
         ];
 
         foreach ($logos as $logo) {
